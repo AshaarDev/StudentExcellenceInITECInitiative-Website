@@ -1,4 +1,5 @@
 import { Briefcase, Code, MessageSquare, Users, BookOpen, Lightbulb, Target, TrendingUp } from 'lucide-react';
+import Reveal from './Reveal';
 
 export default function ActivitiesSection() {
   const activities = [
@@ -47,22 +48,28 @@ export default function ActivitiesSection() {
   return (
     <section id="activities" className="section-container bg-white">
       <div className="content-container">
-        <div className="section-header">
-          <h2 className="section-title">What Members Do</h2>
-          <div className="section-divider mb-4"></div>
-          <p className="section-subtitle">
-            SEICI offers diverse opportunities for growth through structured activities and collaborative learning experiences.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Reveal>
+          <div className="section-header">
+            <p className="section-eyebrow">Inside the Cohort</p>
+            <h2 className="section-title">What Members Do</h2>
+            <div className="section-divider mb-4"></div>
+            <p className="section-subtitle">
+              Structured sessions engineered for growth — every meeting sharpens a skill,
+              a perspective, or a professional edge.
+            </p>
+          </div>
+        </Reveal>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {activities.map((activity, index) => (
-            <div key={index} className="activity-card">
-              <div className="activity-icon-container">
-                <activity.icon className="activity-icon" />
+            <Reveal key={activity.title} delay={(index % 3) * 100}>
+              <div className="activity-card h-full">
+                <div className="activity-icon-container">
+                  <activity.icon className="activity-icon" />
+                </div>
+                <h3 className="activity-title">{activity.title}</h3>
+                <p className="activity-description">{activity.description}</p>
               </div>
-              <h3 className="activity-title">{activity.title}</h3>
-              <p className="activity-description">{activity.description}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
