@@ -11,6 +11,8 @@ export default function Footer() {
                 src={logo}
                 alt="SEICI Logo"
                 className="footer-logo"
+                loading="lazy"
+                decoding="async"
               />
               <div>
                 <h3 className="footer-title">SEICI</h3>
@@ -18,11 +20,12 @@ export default function Footer() {
               </div>
             </div>
             <p className="footer-description">
-              Empowering IT students through excellence, collaboration, and practical learning.
+              A select, faculty-backed excellence program developing York University's
+              next generation of IT leaders.
             </p>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Quick Links</h4>
+            <h4 className="footer-heading">Quick Links</h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li><a href="#about" className="footer-link">About SEICI</a></li>
               <li><a href="#mission" className="footer-link">Mission & Vision</a></li>
@@ -32,7 +35,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Contact</h4>
+            <h4 className="footer-heading">Contact</h4>
             <p className="footer-subtitle mb-2">School of Information Technology</p>
             <p className="footer-subtitle mb-2">York University</p>
             <a href="mailto:studentexcellenceit@gmail.com" className="text-red-500 hover:text-red-400 transition-colors text-sm">
